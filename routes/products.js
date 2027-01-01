@@ -17,8 +17,8 @@ router.get('/', async (req, res) => {
     const products = await Product.find(filter)
       .populate('seller', 'name brand')
       .sort({ createdAt: -1 });
-    res.json(products.map(p=>{let o=p.toObject();if(o.image&&o.image.length>150000)o.image='';return o;}));
-  } catch (error) {
+    const clean = products.map(p => { const o = p.toObject(); if (o.image && o.image.length > 600000) o.image = ''; return o; });
+      res.json(clean); } catch (error) {
     res.status(500).json({ message: error.message });
   }
 });
