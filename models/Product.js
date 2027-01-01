@@ -8,7 +8,7 @@ const productSchema = new mongoose.Schema({
   location: String,
   category: { type: String, default: 'crop' },
   stock: { type: Number, default: 0 },
-  unit: String,
+  unit:String,verificationCode:String,
   createdAt: { type: Date, default: Date.now }
 });
 module.exports = mongoose.model('Product', productSchema);
